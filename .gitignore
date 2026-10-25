@@ -74,3 +74,6 @@ rebel.xml
 *.hprof
 .fastRequest
 .maven-copied
+
+# arco 插件生成的 assembly 描述符(构建期可再生)
+**/assembly/
