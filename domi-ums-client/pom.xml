@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 用户中心客户端包: DTO + 查询接口 + 默认 HTTP 实现, 供 domi-auth 等服务依赖.
+        只依赖 kernel common(工具与 Result 结构), 不传递 server 侧任何 Web/ORM 依赖. -->
+    <parent>
+        <groupId>dev.dong4j</groupId>
+        <artifactId>domi-ums</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>domi-ums-client</artifactId>
+    <name>Domi UMS Client</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>dev.dong4j</groupId>
+            <artifactId>blen-kernel-common</artifactId>
+        </dependency>
+    </dependencies>
+</project>

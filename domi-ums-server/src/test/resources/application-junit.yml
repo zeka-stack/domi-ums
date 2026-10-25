@@ -1,0 +1,22 @@
+# 集成测试配置: 复用本机 Docker MySQL, 随机端口
+server:
+  port: 0
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/domi_ums?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia%2FShanghai
+    username: root
+    password: root
+
+mybatis-plus:
+  global-config:
+    banner: false
+
+zeka-stack:
+  auth:
+    signing-key: zeka-auth-server-dev-signing-key-change-in-production-0
+    ignore-url:
+      - /api/internal/**
+  ums:
+    internal-token: domi-ums-junit-internal-token

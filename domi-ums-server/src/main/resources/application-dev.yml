@@ -1,0 +1,4 @@
+# 开发环境配置(占位, 主配置已含开发默认值)
+zeka-stack:
+  mybatis:
+    enable-sql-explain-interceptor: true

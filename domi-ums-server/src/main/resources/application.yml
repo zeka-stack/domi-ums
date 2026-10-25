@@ -1,0 +1,31 @@
+# Domi UMS 用户中心主配置. 端口 8082.
+server:
+  port: 8082
+
+spring:
+  application:
+    name: domi-ums
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/domi_ums?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia%2FShanghai
+    username: root
+    password: root
+
+mybatis-plus:
+  global-config:
+    banner: false
+
+zeka-stack:
+  logging:
+    file:
+      path: logs
+  auth:
+    # 验签密钥与 domi-auth 一致; 不配置 client-id(信任域内任意有效客户端令牌)
+    signing-key: zeka-auth-server-dev-signing-key-change-in-production-0
+    ignore-url:
+      - /api/internal/**
+  ums:
+    # 内部接口共享令牌(domi-auth 调用 /api/internal/** 时携带); 生产必须覆盖
+    internal-token: domi-ums-dev-internal-token

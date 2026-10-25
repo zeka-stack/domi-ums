@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 用户中心服务: SSM 组合(MySQL) + 客户端包. 端口 8082. -->
+    <parent>
+        <groupId>dev.dong4j</groupId>
+        <artifactId>domi-ums</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>domi-ums-server</artifactId>
+    <name>Domi UMS Server</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>dev.dong4j</groupId>
+            <artifactId>domi-ums-client</artifactId>
+        </dependency>
+
+        <!-- 标准 Servlet + MyBatis 业务服务组合(含 REST/endpoint/openapi/mybatis) -->
+        <dependency>
+            <groupId>dev.dong4j</groupId>
+            <artifactId>cubo-ssm-spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- 密码与客户端凭证哈希 -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-crypto</artifactId>
+            <version>6.5.1</version>
+        </dependency>
+
+        <!-- MySQL 驱动 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 统一认证接入: 管理接口验签保护(作为 API 提供方, 不限定 client-id) -->
+        <dependency>
+            <groupId>dev.dong4j</groupId>
+            <artifactId>domi-auth-spring-boot-starter</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>dev.dong4j</groupId>
+            <artifactId>cubo-security-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>dev.dong4j</groupId>
+            <artifactId>blen-kernel-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 开发期 spring-boot:run 入口; 父链 pluginManagement 解析到 Boot 4 RC, 显式锁回与运行时一致 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <mainClass>dev.dong4j.zeka.ums.DomiUmsApplication</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
