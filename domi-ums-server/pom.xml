@@ -44,7 +44,7 @@
         <dependency>
             <groupId>dev.dong4j</groupId>
             <artifactId>domi-auth-spring-boot-starter</artifactId>
-            <version>3.0.0-SNAPSHOT</version>
+            <version>${revision}</version>
         </dependency>
         <dependency>
             <groupId>dev.dong4j</groupId>

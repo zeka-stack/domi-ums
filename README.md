@@ -20,7 +20,7 @@ Zeka Stack 统一认证体系中的**用户中心**：用户 / 登录账号 / �
 docker exec -i zeka-admin-mysql mysql -uroot -proot < sql/init.sql
 
 # 2. 启动(依赖 domi-auth 的话先起本服务再起认证)
-JAVA_HOME=$(/usr/libexec/java_home -v 21) ./mvnw spring-boot:run -pl domi-ums-server
+./mvnw spring-boot:run -pl domi-ums-server
 ```
 
 首次启动自动初始化：默认管理员 **admin / admin123**、`ADMIN` 角色、`dashboard` 客户端（`UmsDataInitializer`，BCrypt 哈希无法 SQL 预生成）。
